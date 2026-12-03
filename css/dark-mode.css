@@ -1,0 +1,45 @@
+/* الوضع الداكن: درجات فحمية مريحة، التمييز بين الطبقات بالإضاءة بدل الظلال،
+   وألوان معدّلة (أفتح وأقل تشبعًا) لتحافظ على التباين دون وهج. */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #111519;
+  --surface: #181d23;
+  --surface-2: #20262e;
+  --sidebar-bg: #14181d;
+  --topbar-bg: rgba(17, 21, 25, .86);
+
+  --border: #272e37;
+  --border-strong: #38414d;
+  --hover: #1f252c;
+
+  --text: #e4e8ee;
+  --text-muted: #96a1b0;
+  --text-faint: #6d7887;
+
+  --primary: #6c9bc8;
+  --primary-strong: #94b8dc;
+  --primary-soft: #1f2e3e;
+  --primary-contrast: #0f1a26;
+  --focus: #8db3da;
+
+  --income: #5db88a;
+  --income-soft: #172a22;
+  --expense: #e07f78;
+  --expense-soft: #2e1d1c;
+  --warning: #d9a24a;
+  --warning-soft: #2c2415;
+
+  --c1: #6c9bc8; --c2: #d9a24a; --c3: #6fb08f; --c4: #c98593;
+  --c5: #93a1b3; --c6: #b89478; --c7: #6fb5b0; --c8: #a4b866;
+
+  --shadow: none;
+  --scrim: rgba(0, 0, 0, .6);
+}
+
+/* في الوضع الداكن تُرفع اللوحات بخط علوي خفيف بدل الظل */
+:root[data-theme="dark"] .panel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03); }
+:root[data-theme="dark"] .sheet-panel { box-shadow: 0 -12px 40px rgba(0, 0, 0, .5); }
+:root[data-theme="dark"] .brand-mark,
+:root[data-theme="dark"] .topbar-brand img { filter: saturate(.85) brightness(.95); }

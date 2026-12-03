@@ -1,0 +1,110 @@
+/* ==========================================================================
+   التجاوب — Mobile First من حيث الأولويات:
+   أقل من 768px  : هاتف  → تنقل سفلي، بدون شريط جانبي
+   768 – 1023px  : تابلت → شريط جانبي مصغّر (أيقونات فقط)
+   1024px فأكثر  : حاسوب → شريط جانبي كامل
+   ========================================================================== */
+
+/* ---------- حاسوب وتابلت (768+) ---------- */
+@media (min-width: 768px) {
+  .bottom-nav,
+  .sheet { display: none; }
+}
+
+/* ---------- تابلت: شريط جانبي مصغّر ---------- */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  :root { --sidebar-w: 76px; }
+
+  .sidebar { padding-inline: 12px; align-items: center; }
+  .brand { padding-inline: 0; }
+  .brand-text,
+  .sidebar-foot p,
+  .nav-group-label { display: none; }
+  .nav-group-label + .nav-link { margin-top: 0; }
+  .side-nav { width: 100%; gap: 4px; }
+  .nav-link { justify-content: center; padding: 10px; }
+  .nav-link span { display: none; }
+  .nav-link[aria-current="page"]::before { inset-inline-start: -12px; }
+  .sidebar-foot { padding: 10px; border-style: solid; }
+
+  .topbar { padding-inline: 22px; }
+  .view { padding: 22px 22px 40px; }
+
+  .balance { grid-template-columns: 1fr; }
+  .balance-stats { border-inline-start: 0; border-top: 1px solid var(--border); }
+  .grid-charts,
+  .grid-lower { grid-template-columns: 1fr; }
+}
+
+/* ---------- هاتف ---------- */
+@media (max-width: 767.98px) {
+  body { font-size: 16px; }
+
+  .app { display: block; }
+  .sidebar { display: none; }
+
+  .bottom-nav { display: grid; }
+  .main { padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0)); }
+
+  .topbar {
+    padding: calc(8px + env(safe-area-inset-top, 0)) 16px 8px;
+    min-height: calc(var(--topbar-h) + env(safe-area-inset-top, 0));
+  }
+  .topbar-brand { display: block; }
+  .topbar-title { font-size: 17px; }
+  .topbar-date { display: none; }
+  .topbar-actions { margin-inline-start: auto; }
+
+  .view { padding: 16px 16px 28px; }
+  .page-sub { margin-bottom: 16px; font-size: 14px; }
+
+  .panel-head { padding: 14px 16px 0; }
+  .panel-body { padding: 12px 16px 16px; }
+
+  /* لوحة الرصيد: الرقم الرئيسي ثم ثلاث صفوف مرتبة بدل ثلاثة أعمدة ضيقة */
+  .balance { grid-template-columns: 1fr; }
+  .balance-main { padding: 18px 16px 16px; }
+  .balance-figure { font-size: 30px; }
+  .balance-stats {
+    grid-template-columns: 1fr;
+    border-inline-start: 0;
+    border-top: 1px solid var(--border);
+  }
+  .stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+  }
+  .stat + .stat { border-inline-start: 0; border-top: 1px solid var(--border); }
+  .stat-value { margin-top: 0; font-size: 17px; }
+
+  .grid-charts,
+  .grid-lower { grid-template-columns: 1fr; }
+  .grid, .stack { gap: 12px; }
+  .grid { margin-bottom: 12px; }
+
+  .empty { min-height: 150px; }
+  .empty.is-page { min-height: 260px; }
+
+  .table-wrap { margin-inline: -16px; padding-inline: 16px; }
+  .data-table thead { display: none; }
+
+  /* منع تكبير iOS التلقائي للحقول عند التركيز (يُستخدم لاحقًا في النماذج) */
+  input, select, textarea { font-size: 16px; }
+}
+
+/* ---------- هواتف صغيرة ---------- */
+@media (max-width: 360px) {
+  .bn-item { font-size: 10.5px; }
+  .balance-figure { font-size: 26px; }
+}
+
+/* ---------- الطباعة (تُستخدم لاحقًا مع التقارير) ---------- */
+@media print {
+  .sidebar, .topbar, .bottom-nav, .sheet { display: none !important; }
+  .app { display: block; }
+  .view { padding: 0; max-width: none; }
+  .panel { box-shadow: none; break-inside: avoid; }
+}

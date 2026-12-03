@@ -1,0 +1,40 @@
+/* الوضع الفاتح: خلفية رمادية فاتحة، أسطح بيضاء، فصل بالحدود وظل خفيف جدًا */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --surface-2: #f3f5f7;
+  --sidebar-bg: #f8f9fb;
+  --topbar-bg: rgba(238, 240, 243, .88);
+
+  --border: #dfe3e8;
+  --border-strong: #c6ccd4;
+  --hover: #e9ecf0;
+
+  --text: #1b2430;
+  --text-muted: #5f6b7a;
+  --text-faint: #8d97a5;
+
+  --primary: #2f5f8f;
+  --primary-strong: #234b73;
+  --primary-soft: #e3ecf5;
+  --primary-contrast: #ffffff;
+  --focus: #2f5f8f;
+
+  --income: #2b7a57;
+  --income-soft: #e1f1e9;
+  --expense: #b5413b;
+  --expense-soft: #f6e4e2;
+  --warning: #9a6310;
+  --warning-soft: #f7ecd6;
+
+  /* ألوان تصنيفات الرسوم (متمايزة ومحايدة) */
+  --c1: #3d6b8e; --c2: #c58b2b; --c3: #5a8a6e; --c4: #a35d6a;
+  --c5: #6e7f91; --c6: #8c6a4f; --c7: #4f8f8b; --c8: #7a8f3d;
+
+  --shadow: 0 1px 2px rgba(27, 36, 48, .05);
+  --scrim: rgba(27, 36, 48, .38);
+}
